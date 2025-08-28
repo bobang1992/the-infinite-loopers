@@ -1,25 +1,24 @@
 import { useState } from "react";
-import Header from './Header.jsx';
-import Footer from './Footer.jsx';
+import Header from "./Header.jsx";
+import Footer from "./Footer.jsx";
 import LoginPage from "./LoginPage";
-
+import UserPage from "./UserPage.jsx";
 
 function App() {
-  const [page, setPage] = useState('home');
+  const [page, setPage] = useState("home");
 
-
-    return (
+  return (
     <div>
-        <Header onNavigate={setPage} />
+      <Header onNavigate={setPage} />
 
-        <main>
-            {page === 'login' && <LoginPage />}
-            {page === 'home' && <h1>Welcome to the Infinite Loopers Blog</h1>}
-            {page === 'new' && <h1>Create a New Post</h1>}
-            {page === 'profile' && <h1>Your Profile</h1>}
-        </main>
+      <main>
+        {page === "login" && <LoginPage />}
+        {page === "home" && <h1>Welcome to the Infinite Loopers Blog</h1>}
+        {page === "new" && <h1>Create a New Post</h1>}
+        {page === "profile" && <UserPage />}
+      </main>
 
-        <Footer />
+      <Footer />
     </div>
   );
 }
